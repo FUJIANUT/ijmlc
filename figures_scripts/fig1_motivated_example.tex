@@ -1,0 +1,88 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb}
+\usepackage{pifont}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+
+\definecolor{cStable}{HTML}{0072B2}
+\definecolor{cStableBg}{HTML}{EAF4FB}
+\definecolor{cPolicy}{HTML}{D55E00}
+\definecolor{cPolicyBg}{HTML}{FEF2EA}
+\definecolor{cPrism}{HTML}{009E73}
+\definecolor{cPrismBg}{HTML}{E8F7F2}
+\definecolor{cSrc}{HTML}{0284C7}
+\definecolor{cSrcBg}{HTML}{EBF6FD}
+\definecolor{cSlate}{HTML}{475569}
+\definecolor{cSlateBg}{HTML}{F1F5F9}
+\definecolor{cBorder}{HTML}{CBD5E1}
+\definecolor{cInk}{HTML}{0F172A}
+\newcommand{\cmark}{\textcolor{cPrism}{\ding{51}}}
+\newcommand{\xmark}{\textcolor{cPolicy}{\ding{55}}}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  >= {Latex[length=2.1mm, width=1.45mm]},
+  panel/.style={draw=cBorder, line width=0.75pt, rounded corners=4pt, fill=white},
+  nd/.style={rounded corners=3pt, line width=0.95pt, align=center, font=\fontsize{7.8}{9.2}\selectfont, text=cInk, inner xsep=4pt, inner ysep=3.5pt},
+  pill/.style={rounded corners=2pt, fill=white, inner xsep=2.2pt, inner ysep=1pt, font=\fontsize{7.1}{8.2}\selectfont}
+]
+% === Panel a: Causal feedback graph ===
+\draw[panel] (0, 4.30) rectangle (8.25, 9.05);
+\node[anchor=west, font=\fontsize{10.5}{12}\selectfont\bfseries, text=cInk] at (0.18, 8.73) {a};
+\node[anchor=west, font=\fontsize{8.3}{10}\selectfont\bfseries, text=cSlate] at (0.52, 8.73) {Closed-loop causal graph \& two shift mechanisms};
+
+\node[nd, draw=cStable, fill=cStableBg, minimum width=2.00cm, minimum height=0.64cm] (H) at (1.32, 7.82) {Profile $H$};
+\node[nd, draw=cStable, fill=cStableBg, line width=1.15pt, minimum width=2.00cm, minimum height=0.70cm] (S) at (1.32, 6.46) {\textbf{Latent state} $S$};
+\node[nd, draw=cStable, fill=cStableBg, minimum width=2.00cm, minimum height=0.66cm] (L) at (1.32, 5.02) {Policy context $L$};
+\node[nd, draw=cPolicy, fill=cPolicyBg, line width=1.1pt, minimum width=2.18cm, minimum height=0.72cm] (A) at (4.58, 5.02) {\textbf{Action} $A_e$\\[-1pt]{\fontsize{7.0}{8}\selectfont $\pi_e(L)+\xi$}};
+\node[nd, draw=cSlate, fill=cSlateBg, minimum width=1.82cm, minimum height=0.64cm] (Y) at (7.06, 7.82) {\textbf{Outcome} $Y$};
+\node[nd, draw=cInk, fill=white, line width=1.2pt, minimum width=1.82cm, minimum height=0.72cm] (M) at (7.06, 6.46) {\textbf{CMM} $M_e$};
+
+\draw[->, cStable, line width=1.05pt] (S.north) -- (H.south);
+\draw[->, cStable, line width=1.05pt] (S.south) -- (L.north);
+\draw[->, cStable, line width=1.2pt] (S.east) -- node[above=1pt, pill, text=cStable] {\textbf{stable} $g(S)$} (M.west);
+\draw[->, cStable, line width=1.1pt, rounded corners=4pt] ([yshift=2.2mm]S.east) -- (3.10, 7.82) -- node[above=1pt, pill, text=cStable] {invariant target $f^\star(S)$} (Y.west);
+\draw[->, cPolicy, line width=1.25pt] (L.east) -- node[above=1.5pt, pill, text=cPolicy] {\textbf{$\alpha_e$}} node[below=1.5pt, font=\fontsize{6.6}{7.5}\selectfont, text=cPolicy] {exposure} (A.west);
+\draw[->, cPolicy, line width=1.25pt, rounded corners=4pt] (A.east) -| node[pos=0.25, below=1.5pt, font=\fontsize{6.6}{7.5}\selectfont, text=cPolicy] {imprint shift} node[pos=0.76, left=1.5pt, pill, text=cPolicy] {\textbf{$\kappa_e$}} (M.south);
+
+% === Panel b: Measurement decomposition ===
+\draw[panel] (8.50, 4.30) rectangle (16.40, 9.05);
+\node[anchor=west, font=\fontsize{10.5}{12}\selectfont\bfseries, text=cInk] at (8.68, 8.73) {b};
+\node[anchor=west, font=\fontsize{8.3}{10}\selectfont\bfseries, text=cSlate] at (9.02, 8.73) {Control-mediated measurement (CMM) anatomy};
+
+\node[nd, draw=cStable, fill=cStableBg, minimum width=2.90cm, minimum height=0.84cm] (Gs) at (10.22, 7.62) {\textbf{Transportable signal}\\$g(S)$ \ (e.g., $\beta S$)};
+\node[nd, draw=cPolicy, fill=cPolicyBg, minimum width=2.90cm, minimum height=0.84cm] (Ka) at (10.22, 6.22) {\textbf{Policy imprint}\\$\kappa_e A_e$ \ (shifts with $\alpha_e,\kappa_e$)};
+\node[circle, draw=cInk, line width=0.95pt, fill=white, inner sep=1.2pt, font=\fontsize{9.5}{10}\selectfont\bfseries] (plus) at (12.46, 6.92) {$+$};
+\node[nd, draw=cInk, fill=white, line width=1.2pt, minimum width=2.82cm, minimum height=0.96cm] (Obs) at (14.74, 6.92) {\textbf{Observed CMM} $M_e$\\$g(S)+\kappa_e A_e+\epsilon_M$};
+
+\draw[->, cStable, line width=1.15pt, rounded corners=3pt] (Gs.east) -| (plus.north);
+\draw[->, cPolicy, line width=1.15pt, rounded corners=3pt] (Ka.east) -| (plus.south);
+\draw[->, cInk, line width=1.2pt] (plus.east) -- (Obs.west);
+
+\node[draw=cBorder, fill=cSlateBg, rounded corners=3pt, line width=0.7pt, text width=7.18cm, minimum height=0.84cm, align=left, inner xsep=5.5pt, inner ysep=3.5pt, font=\fontsize{6.8}{8.8}\selectfont, text=cInk] at (12.45, 5.02) {%
+  \textcolor{cPolicy}{\textbf{Confounding:}} $S \to L \to A_e$ biases naive $M_e \sim A_e$ regression.\\
+  \textcolor{cPrism}{\textbf{Identification:}} partial $M_e \sim A_e \mid L$ blocks $S$ and isolates $\kappa_e$.};
+
+% === Panel c: Strategy comparison ===
+\draw[panel] (0, 0) rectangle (16.40, 4.04);
+\node[anchor=west, font=\fontsize{10.5}{12}\selectfont\bfseries, text=cInk] at (0.18, 3.72) {c};
+\node[anchor=west, font=\fontsize{8.3}{10}\selectfont\bfseries, text=cSlate] at (0.52, 3.72) {Prediction choices under exposure-policy ($\alpha_e$) vs.\ imprint-mechanism ($\kappa_e$) shifts};
+
+\foreach \x/\col/\bg/\lw/\title/\sub/\rowA/\rowB in {
+  0.22/cPolicy/cPolicyBg/0.95pt/{Use-Mixed}/{Inputs: $(H, M_e)$}/{\xmark\ $\alpha_e$ shift: leaks policy imprint}/{\xmark\ $\kappa_e$ shift: quadratic OOD risk},
+  4.24/cSlate/cSlateBg/0.95pt/{Drop-Mixed / Drop+$L$}/{Inputs: $H$ or $(H, L)$}/{\cmark\ $\alpha_e$ shift: invariant (if $L$ stable)}/{\cmark\ $\kappa_e$ shift: safe; forfeits $M_e$},
+  8.26/cSrc/cSrcBg/0.95pt/{Source-PRISM}/{$M_e - \hat{\tau}_s A_e$ (source $\hat{\tau}_s$)}/{\cmark\ $\alpha_e$-only shift: consistent}/{\xmark\ $\kappa_e$ shift: fails ($\kappa_t\neq\kappa_s$)},
+  12.28/cPrism/cPrismBg/1.25pt/{PRISM / PRISM+$L$ (Ours)}/{$M_e - \hat{\tau}_e A_e$ (target $e^\star$)}/{\cmark\ $\alpha_e$ shift: consistent \& precise}/{\cmark\ $\kappa_e$ shift: recalibrated, no $Y_{e^\star}$}
+}{
+  \draw[draw=\col, fill=\bg, line width=\lw, rounded corners=3pt] (\x, 2.42) rectangle (\x+3.84, 3.34);
+  \node[align=center, font=\fontsize{7.5}{9.0}\selectfont, text=cInk] at (\x+1.92, 2.88) {\textbf{\title}\\{\fontsize{7.0}{8.3}\selectfont \sub}};
+  \draw[draw=\col, fill=white, line width=0.75pt, rounded corners=3pt] (\x, 0.80) rectangle (\x+3.84, 2.30);
+  \node[anchor=west, align=left, text width=3.56cm, font=\fontsize{6.85}{9.3}\selectfont, text=cInk] at (\x+0.13, 1.55) {\rowA\\[3pt]\rowB};
+}
+\node[font=\fontsize{6.95}{8.5}\selectfont\bfseries, text=cSlate] at (8.20, 0.38) {Key boundary: when $L$ is noisy ($\sigma_L > \sigma_M/|\beta|$) or nonstationary, recalibrated $M_{e^\star}^{\mathrm{res}}$ recovers stable signal beyond $(H,L)$ alone.};
+\end{tikzpicture}
+\end{document}

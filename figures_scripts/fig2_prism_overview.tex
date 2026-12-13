@@ -1,0 +1,79 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\definecolor{cStable}{HTML}{0072B2}
+\definecolor{cStableBg}{HTML}{EAF4FB}
+\definecolor{cPolicy}{HTML}{D55E00}
+\definecolor{cPolicyBg}{HTML}{FEF2EA}
+\definecolor{cPrism}{HTML}{009E73}
+\definecolor{cPrismBg}{HTML}{E8F7F2}
+\definecolor{cSlate}{HTML}{475569}
+\definecolor{cSlateBg}{HTML}{F8FAFC}
+\definecolor{cBorder}{HTML}{CBD5E1}
+\definecolor{cInk}{HTML}{0F172A}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  >= {Latex[length=2.2mm, width=1.55mm]},
+  panel/.style={draw=cBorder, line width=0.75pt, rounded corners=4pt, fill=white},
+  pill/.style={rounded corners=2pt, fill=white, inner xsep=2.5pt, inner ysep=1pt, font=\fontsize{6.8}{7.8}\selectfont}
+]
+\draw[panel] (0, 0) rectangle (16.40, 7.20);
+\node[anchor=west, font=\fontsize{9.2}{11}\selectfont\bfseries, text=cInk] at (0.26, 6.82) {PRISM deployment workflow \& label-free diagnostics};
+\node[anchor=east, font=\fontsize{7.5}{9}\selectfont, text=cSlate] at (16.14, 6.82) {Action-linear imprint recalibration without target outcome labels};
+
+% === Four Pipeline Stages (y: 3.16 .. 6.38) ===
+% Stage a
+\draw[draw=cSlate, fill=cSlateBg, line width=1.05pt, rounded corners=3.5pt] (0.26, 3.16) rectangle (3.81, 6.38);
+\node[anchor=west, font=\fontsize{8.1}{9.5}\selectfont\bfseries, text=cSlate] at (0.42, 6.08) {a \ Multi-env logs};
+\draw[draw=cStable, fill=white, line width=0.75pt, rounded corners=2.5pt] (0.42, 4.82) rectangle (3.65, 5.76);
+\node[align=center, font=\fontsize{7.1}{8.7}\selectfont, text=cInk] at (2.035, 5.29) {\textbf{Source} $\{D_e\}_{e\in\mathcal{E}_{\mathrm{tr}}}$\\$(H, L, A, M, Y)$};
+\draw[draw=cPolicy, fill=white, line width=0.75pt, rounded corners=2.5pt] (0.42, 3.38) rectangle (3.65, 4.62);
+\node[align=center, font=\fontsize{7.1}{8.6}\selectfont, text=cInk] at (2.035, 4.00) {\textbf{Target} $D_{e^\star}$ (unlabeled)\\$(H, L, A, M)$\\{\fontsize{6.6}{7.6}\selectfont\textcolor{cPolicy}{(no target outcomes $Y_{e^\star}$)}}};
+
+% Stage b
+\draw[draw=cPolicy, fill=cPolicyBg, line width=1.05pt, rounded corners=3.5pt] (4.37, 3.16) rectangle (7.92, 6.38);
+\node[anchor=west, font=\fontsize{8.1}{9.5}\selectfont\bfseries, text=cPolicy] at (4.53, 6.08) {b \ Imprint calibration};
+\node[align=center, font=\fontsize{7.2}{9.5}\selectfont, text=cInk] at (6.145, 4.62) {Per $e \in \mathcal{E}_{\mathrm{tr}} \cup \{e^\star\}$:\\[2pt]$M = q_e(L) + \tau_e A + u_e$\\[3pt]$\hat{\tau}_e = \dfrac{\widehat{\mathrm{Cov}}_e(\tilde{A},\tilde{M})}{\widehat{\mathrm{Var}}_e(\tilde{A})}$\\[4pt]{\fontsize{6.8}{8}\selectfont Discard $\hat{q}_e(L)$, retain $\hat{\tau}_e$}};
+
+% Stage c
+\draw[draw=cPrism, fill=cPrismBg, line width=1.1pt, rounded corners=3.5pt] (8.48, 3.16) rectangle (12.03, 6.38);
+\node[anchor=west, font=\fontsize{8.1}{9.5}\selectfont\bfseries, text=cPrism] at (8.64, 6.08) {c \ Residualization};
+\node[align=center, font=\fontsize{7.2}{9.6}\selectfont, text=cInk] at (10.255, 4.62) {Purify CMM in every $e$:\\[3pt]\textbf{$M_\lambda^{\mathrm{res}} = M - \lambda \hat{\tau}_e A$}\\[3pt](structural default $\lambda = 1$)\\[3pt]{\fontsize{6.8}{8.2}\selectfont Strips $\kappa_e A_e$, preserves $g(S)$}};
+
+% Stage d
+\draw[draw=cStable, fill=cStableBg, line width=1.05pt, rounded corners=3.5pt] (12.59, 3.16) rectangle (16.14, 6.38);
+\node[anchor=west, font=\fontsize{8.1}{9.5}\selectfont\bfseries, text=cStable] at (12.75, 6.08) {d \ Predictor \& deploy};
+\node[align=center, text width=3.26cm, font=\fontsize{6.95}{9.1}\selectfont, text=cInk] at (14.365, 4.62) {Fit $\hat{f}$ on \textbf{source} $Y_e$ only:\\Linear Ridge or MLP\\[3pt]Scope I: $(H, M^{\mathrm{res}})$\\Scope II: $(H, L, M^{\mathrm{res}})$\\[3pt]Target: $\hat{f}(H_{e^\star}, M_{e^\star}^{\mathrm{res}})$};
+
+% === Full-Shaft Pipeline Arrows ===
+\draw[->, cPolicy, line width=1.35pt] (3.81, 4.77) -- (4.37, 4.77);
+\draw[->, cPrism, line width=1.35pt] (7.92, 4.77) -- node[above=2pt, pill, text=cPrism] {$\{\hat{\tau}_e\}$} (8.48, 4.77);
+\draw[->, cStable, line width=1.35pt] (12.03, 4.77) -- node[above=2pt, pill, text=cStable] {$M^{\mathrm{res}}$} (12.59, 4.77);
+
+% === Connected Bottom Diagnostics Row (y: 0.72 .. 2.34) ===
+\draw[draw=cBorder, fill=cSlateBg, line width=0.85pt, rounded corners=3.5pt] (0.26, 0.72) rectangle (8.00, 2.34);
+\node[anchor=west, align=left, text width=7.42cm, font=\fontsize{6.65}{9.2}\selectfont, text=cInk] at (0.42, 1.53) {%
+  \textbf{\textcolor{cPolicy}{Recalibration check (D3)}} Compare slopes and uncertainty.\\
+  $\bullet$ Reuse only if drift is within tolerance and the pipeline is stable.\\
+  $\bullet$ Otherwise recalibrate, or drop $M$ if exploration is insufficient.};
+
+\draw[draw=cBorder, fill=cSlateBg, line width=0.85pt, rounded corners=3.5pt] (8.40, 0.72) rectangle (16.14, 2.34);
+\node[anchor=west, align=left, text width=7.42cm, font=\fontsize{6.65}{9.2}\selectfont, text=cInk] at (8.56, 1.53) {%
+  \textbf{\textcolor{cPrism}{Held-out target validation ($D_1^{\mathrm{oos}}$):}} split $D_{e^\star} = D_{e^\star}^{\mathrm{cal}} \sqcup D_{e^\star}^{\mathrm{val}}$\\
+  $\bullet$ Fit $\hat{\tau}_{e^\star}^{\mathrm{cal}}$ on $D_{e^\star}^{\mathrm{cal}}$; check $|\widehat{\mathrm{corr}}(M - \lambda\hat{\tau}_{e^\star}^{\mathrm{cal}} A,\, A \mid L)|$ on $D_{e^\star}^{\mathrm{val}}$\\
+  $\bullet$ Avoids in-sample OLS zero; flags low $n_{e^\star}\sigma_A^2$ or nonlinearity};
+
+% Vertical Diagnostic Connector Arrows (full 8.2mm shafts!)
+\draw[->, cPolicy, line width=1.15pt, dashed] (6.145, 3.16) -- node[right=2pt, pill, text=cPolicy] {compare $\hat{\tau}_{e^\star}, \hat{\tau}_s$} (6.145, 2.34);
+\draw[->, cPrism, line width=1.15pt, dashed] (10.255, 3.16) -- node[right=2pt, pill, text=cPrism] {audit on $D_{e^\star}^{\mathrm{val}}$} (10.255, 2.34);
+
+\node[font=\fontsize{6.85}{8.4}\selectfont\bfseries, text=cSlate] at (8.20, 0.34) {Label-isolation protocol: target outcomes $Y_{e^\star}$ are strictly withheld from imprint calibration, diagnostics ($D_1^{\mathrm{oos}}, D_3$), and predictor training.};
+\end{tikzpicture}
+\end{document}

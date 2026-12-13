@@ -1,0 +1,115 @@
+scenario,scenario_label,method,scope,target_mse_mean,target_mse_std
+combined_stress,Combined stress,Action-Augmented,no_L,0.13264489044404953,0.005365683553205319
+combined_stress,Combined stress,Anchor-AL,no_L,0.9676117481620631,0.05174885234432609
+combined_stress,Combined stress,CORAL-All,with_L,0.8188357588882343,0.030574339240299245
+combined_stress,Combined stress,CORAL-Ridge,no_L,1.8410767852949383,0.05932538803694782
+combined_stress,Combined stress,Causality-Aware-Source,no_L,0.7855385190862734,0.07460878792377655
+combined_stress,Combined stress,Drop+L,with_L,0.26023156436331324,0.005779418838026312
+combined_stress,Combined stress,Drop-Mixed,no_L,0.4242974802691067,0.007889946542235661
+combined_stress,Combined stress,EnvNorm-Ridge,no_L,1.3985782152577948,0.04928550785592686
+combined_stress,Combined stress,IW-All,with_L,0.13032899014603613,0.005019341902340539
+combined_stress,Combined stress,IW-Ridge,no_L,0.9595579261904262,0.04211110046910685
+combined_stress,Combined stress,L-Only,with_L,0.375573597963097,0.00876072464477411
+combined_stress,Combined stress,Naive-Residual,no_L,0.4240637839015341,0.008068521810189957
+combined_stress,Combined stress,Oracle-Residual,oracle,0.07682397823394006,0.001778491169762342
+combined_stress,Combined stress,Oracle-S,oracle,0.03982807123813784,0.0006416317343316319
+combined_stress,Combined stress,PRISM+L,with_L,0.25889000160639675,0.0058674383339737055
+combined_stress,Combined stress,PRISM-linear,no_L,0.4247146005092241,0.007768479313966439
+combined_stress,Combined stress,Source-PRISM,no_L,0.4197246578672904,0.03494160749459149
+combined_stress,Combined stress,Use-Mixed,no_L,0.9543919414073425,0.044139380653408396
+combined_stress,Combined stress,Use-Mixed+L,with_L,0.5463441184157948,0.032374610820759035
+context_imprint,Context-dependent imprint,Action-Augmented,no_L,2.8395756299775154,0.17017932233302935
+context_imprint,Context-dependent imprint,Anchor-AL,no_L,0.7810947188101872,0.038984232943128985
+context_imprint,Context-dependent imprint,CORAL-All,with_L,0.8686485976311713,0.02693173301172139
+context_imprint,Context-dependent imprint,CORAL-Ridge,no_L,1.6907380661774425,0.03956868086267955
+context_imprint,Context-dependent imprint,Causality-Aware-Source,no_L,5.382201772947612,0.18923970513471744
+context_imprint,Context-dependent imprint,Drop+L,with_L,0.19058813368048383,0.004583312024924202
+context_imprint,Context-dependent imprint,Drop-Mixed,no_L,0.43115324058122406,0.011156440162994663
+context_imprint,Context-dependent imprint,EnvNorm-Ridge,no_L,1.8568560775040155,0.05834037254060915
+context_imprint,Context-dependent imprint,IW-All,with_L,2.590679339779049,0.18432761955120747
+context_imprint,Context-dependent imprint,IW-Ridge,no_L,1.0045049057620437,0.04018007840630474
+context_imprint,Context-dependent imprint,L-Only,with_L,0.2362800557655463,0.0060554144676088105
+context_imprint,Context-dependent imprint,Naive-Residual,no_L,0.40477586977169705,0.01015001662706846
+context_imprint,Context-dependent imprint,Oracle-Residual,oracle,0.07499007377858032,0.0014155674569700032
+context_imprint,Context-dependent imprint,Oracle-S,oracle,0.03971799715918946,0.0005942856999024436
+context_imprint,Context-dependent imprint,PRISM+L,with_L,0.19449736589122318,0.022002239956890997
+context_imprint,Context-dependent imprint,PRISM-linear,no_L,0.257182890310761,0.02517935528464946
+context_imprint,Context-dependent imprint,Source-PRISM,no_L,3.7614342085754915,0.14629842664026563
+context_imprint,Context-dependent imprint,Use-Mixed,no_L,1.0053727940811121,0.04077189347219993
+context_imprint,Context-dependent imprint,Use-Mixed+L,with_L,1.469879836633409,0.10364152492894473
+noisy_log,Noisy policy log,Action-Augmented,no_L,3.6444882445732936,0.09123004498672764
+noisy_log,Noisy policy log,Anchor-AL,no_L,0.8266998485184143,0.0308632698004043
+noisy_log,Noisy policy log,CORAL-All,with_L,0.7302472918951014,0.019990540766763466
+noisy_log,Noisy policy log,CORAL-Ridge,no_L,1.338515990782414,0.0284501353967215
+noisy_log,Noisy policy log,Causality-Aware-Source,no_L,5.491663177246139,0.11850742065821622
+noisy_log,Noisy policy log,Drop+L,with_L,0.31081620674343646,0.008515976272981556
+noisy_log,Noisy policy log,Drop-Mixed,no_L,0.4280662458895203,0.012571056844448952
+noisy_log,Noisy policy log,EnvNorm-Ridge,no_L,1.5135523927506889,0.04200442932281078
+noisy_log,Noisy policy log,IW-All,with_L,3.621977744475037,0.10182408334907346
+noisy_log,Noisy policy log,IW-Ridge,no_L,0.87966010851492,0.02607108549852356
+noisy_log,Noisy policy log,L-Only,with_L,0.5120381470634221,0.01271543099755796
+noisy_log,Noisy policy log,Naive-Residual,no_L,0.3907798649425523,0.009108232052072514
+noisy_log,Noisy policy log,Oracle-Residual,oracle,0.07653351284212775,0.0020698000952495033
+noisy_log,Noisy policy log,Oracle-S,oracle,0.04041245048283261,0.0006986277948123398
+noisy_log,Noisy policy log,PRISM+L,with_L,0.22474638966145716,0.006163568059830835
+noisy_log,Noisy policy log,PRISM-linear,no_L,0.35554115863985436,0.008014083141314039
+noisy_log,Noisy policy log,Source-PRISM,no_L,3.1214684260979597,0.17940342610687265
+noisy_log,Noisy policy log,Use-Mixed,no_L,0.8802232678536726,0.02602261667162517
+noisy_log,Noisy policy log,Use-Mixed+L,with_L,0.9526730051394591,0.04060079101518779
+quadratic_action,Quadratic action,Action-Augmented,no_L,0.5994199872474052,0.046830100789355844
+quadratic_action,Quadratic action,Anchor-AL,no_L,0.6195424845086027,0.027858190603255166
+quadratic_action,Quadratic action,CORAL-All,with_L,0.5829688181495116,0.015512269363993822
+quadratic_action,Quadratic action,CORAL-Ridge,no_L,1.2241798801757198,0.04028705126076479
+quadratic_action,Quadratic action,Causality-Aware-Source,no_L,1.7807141783106093,0.11788202258260444
+quadratic_action,Quadratic action,Drop+L,with_L,0.1933313449179711,0.004109759130784182
+quadratic_action,Quadratic action,Drop-Mixed,no_L,0.4302587113170852,0.004250425655317794
+quadratic_action,Quadratic action,EnvNorm-Ridge,no_L,1.2142309535231448,0.05654685557819572
+quadratic_action,Quadratic action,IW-All,with_L,0.4858408595500558,0.04221485698044007
+quadratic_action,Quadratic action,IW-Ridge,no_L,0.7847253900431372,0.029493107410454477
+quadratic_action,Quadratic action,L-Only,with_L,0.24282363569919801,0.004182683826860497
+quadratic_action,Quadratic action,Naive-Residual,no_L,0.4164772752308994,0.0038141758578855824
+quadratic_action,Quadratic action,Oracle-Residual,oracle,0.07674317502990899,0.0025409873030885887
+quadratic_action,Quadratic action,Oracle-S,oracle,0.04056058162622196,0.0010472004221004074
+quadratic_action,Quadratic action,PRISM+L,with_L,0.15858671816081876,0.004464906323566868
+quadratic_action,Quadratic action,PRISM-linear,no_L,0.25641443364028926,0.012739084239288304
+quadratic_action,Quadratic action,Source-PRISM,no_L,1.729743746607498,0.11006286762807023
+quadratic_action,Quadratic action,Use-Mixed,no_L,0.7847141267308981,0.030962939367286366
+quadratic_action,Quadratic action,Use-Mixed+L,with_L,0.3962189370342278,0.02759311526053994
+unlogged_state,Unlogged state coupling,Action-Augmented,no_L,5.438659217902707,0.2362135792100834
+unlogged_state,Unlogged state coupling,Anchor-AL,no_L,1.2258806596185703,0.01944790630436689
+unlogged_state,Unlogged state coupling,CORAL-All,with_L,1.0055638070954984,0.019084679590159005
+unlogged_state,Unlogged state coupling,CORAL-Ridge,no_L,2.2205992356175788,0.033114294035272315
+unlogged_state,Unlogged state coupling,Causality-Aware-Source,no_L,11.415165064946537,0.3999134051426908
+unlogged_state,Unlogged state coupling,Drop+L,with_L,0.19122748100080975,0.007041732128283759
+unlogged_state,Unlogged state coupling,Drop-Mixed,no_L,0.4251892045458215,0.009888315732580264
+unlogged_state,Unlogged state coupling,EnvNorm-Ridge,no_L,2.6432071237794323,0.0473057962159153
+unlogged_state,Unlogged state coupling,IW-All,with_L,5.415942826638143,0.22943736009570723
+unlogged_state,Unlogged state coupling,IW-Ridge,no_L,1.2530076967825565,0.019661043429963405
+unlogged_state,Unlogged state coupling,L-Only,with_L,0.24014327391562226,0.0063411558148225855
+unlogged_state,Unlogged state coupling,Naive-Residual,no_L,0.4083683843083562,0.007987378751830174
+unlogged_state,Unlogged state coupling,Oracle-Residual,oracle,0.07613341420937667,0.0014180668682915697
+unlogged_state,Unlogged state coupling,Oracle-S,oracle,0.03989875161956996,0.0013018247242619686
+unlogged_state,Unlogged state coupling,PRISM+L,with_L,0.12294006893045244,0.005322010168112774
+unlogged_state,Unlogged state coupling,PRISM-linear,no_L,0.4266269581051979,0.010938643994759925
+unlogged_state,Unlogged state coupling,Source-PRISM,no_L,0.46771807512426367,0.13941938362715395
+unlogged_state,Unlogged state coupling,Use-Mixed,no_L,1.2527515867617947,0.01961590801895567
+unlogged_state,Unlogged state coupling,Use-Mixed+L,with_L,2.426422305730147,0.07185572031838013
+well_specified,Well-specified,Action-Augmented,no_L,3.674221249527303,0.1534031782729336
+well_specified,Well-specified,Anchor-AL,no_L,0.6555722747785666,0.0267195591948754
+well_specified,Well-specified,CORAL-All,with_L,0.6804795985239197,0.018774033020289807
+well_specified,Well-specified,CORAL-Ridge,no_L,1.3533152228310337,0.026461935630955825
+well_specified,Well-specified,Causality-Aware-Source,no_L,5.516500666323106,0.20399427021381752
+well_specified,Well-specified,Drop+L,with_L,0.19198120106075126,0.004324040525847713
+well_specified,Well-specified,Drop-Mixed,no_L,0.43161183300416817,0.012657115066426654
+well_specified,Well-specified,EnvNorm-Ridge,no_L,1.5386879367871171,0.032461652917274916
+well_specified,Well-specified,IW-All,with_L,3.44071107352003,0.1659502797020375
+well_specified,Well-specified,IW-Ridge,no_L,0.889716628852271,0.026377831028098635
+well_specified,Well-specified,L-Only,with_L,0.23894239650185906,0.006187419047116818
+well_specified,Well-specified,Naive-Residual,no_L,0.3930512674057437,0.012137280607946242
+well_specified,Well-specified,Oracle-Residual,oracle,0.07712425890883293,0.002104838915574291
+well_specified,Well-specified,Oracle-S,oracle,0.03992001021710095,0.0010219835448896481
+well_specified,Well-specified,PRISM+L,with_L,0.0738105769805506,0.0033163017565116556
+well_specified,Well-specified,PRISM-linear,no_L,0.07989024162321305,0.003265461555124225
+well_specified,Well-specified,Source-PRISM,no_L,4.619602175227456,0.2069969302996311
+well_specified,Well-specified,Use-Mixed,no_L,0.8895692715294645,0.02624433339240764
+well_specified,Well-specified,Use-Mixed+L,with_L,1.5810081037855177,0.0967928875082334
