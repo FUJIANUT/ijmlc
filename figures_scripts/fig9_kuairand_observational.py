@@ -20,64 +20,49 @@ def draw(out_dirs: list[Path]) -> None:
     res20 = pd.read_csv(in_dir / "observational_results.csv")
     res20 = res20[res20["min_n"] == 20]
 
-    fig = plt.figure(figsize=(7.05, 3.05))
-    gs = fig.add_gridspec(1, 5, width_ratios=[1.12, 0.82, 0.94, 0.08, 0.94], wspace=0.18)
-    axes = [fig.add_subplot(gs[0, 0]), fig.add_subplot(gs[0, 2]), fig.add_subplot(gs[0, 4])]
-
-    # Panel a: Daily natural shift in personalized exposure share & overall CTR
-    ax = axes[0]
-    days = [f"{str(d)[4:6]}/{str(d)[6:8]}" for d in daily["date"]]
-    x = np.arange(len(days))
-    ax2 = ax.twinx()
-    ax2.spines["top"].set_visible(False)
-    ax2.spines["right"].set_visible(True)
-    ax2.spines["right"].set_linewidth(0.75)
-    l1 = ax.plot(x, daily["personalized_share"], marker="o", markersize=3.4, linewidth=1.8, color="#D55E00")[0]
-    l2 = ax2.plot(x, daily["ctr"], marker="s", markersize=3.2, linestyle="--", linewidth=1.5, color="#0072B2")[0]
-    ax.axvspan(0, 5, color="#D55E00", alpha=0.09)
-    ax.axvspan(11, 13, color="#009E73", alpha=0.11)
-    ax.text(2.5, 0.505, "Src", ha="center", va="top", fontsize=6.4, fontweight="bold", color="#B45309")
-    ax.text(12.0, 0.505, "Tgt", ha="center", va="top", fontsize=6.4, fontweight="bold", color="#047857")
-    ax.set_ylim(0.09, 0.525)
-    ax2.set_ylim(0.208, 0.315)
-    ticks = [0, 5, 10, len(days) - 1]
-    ax.set_xticks(ticks)
-    ax.set_xticklabels([days[i] for i in ticks], rotation=0, fontsize=6.9)
-    ax.set_xlabel("Date in 2022 (KuaiRand-Pure)")
-    ax.set_ylabel("Personalized exposure share", color="#D55E00")
-    ax2.set_ylabel("Observed click rate", color="#0072B2")
-    ax.set_title("Natural platform mix shift", pad=6)
-    ax.legend([l1, l2], ["Personalized share $A$", "Observed CTR $M$"],
-              frameon=True, facecolor="white", edgecolor="#CBD5E1", framealpha=0.92,
-              fontsize=6.0, loc="upper right", bbox_to_anchor=(0.98, 0.86))
-    ax.grid(True)
-    add_panel_label(ax, "a", x=-0.24)
-
-    order = ["Use-Mixed", "Action-Augmented", "Drop-Mixed", "Drop+L", "IW-Ridge", "CORAL-Ridge", "EnvNorm-Ridge", "CORAL-All", "IW-All", "Source-PRISM", "PRISM-linear", "PRISM+L"]
-    for idx, (design, ttl, let, xmax) in enumerate([
-        ("temporal_shift", "Temporal mix shift", "b", 2.20),
-        ("exposure_regime_split", "Exposure-regime split", "c", 1.82),
-    ], start=1):
-        ax = axes[idx]
-        sub = res20[res20["design"] == design].set_index("method").loc[order].reset_index()
-        ypos = np.arange(len(order))
-        err_lo = np.maximum(sub["target_mse"] - sub["ci_lo"], 0.0) * 100.0
-        err_hi = np.maximum(sub["ci_hi"] - sub["target_mse"], 0.0) * 100.0
-        vals = sub["target_mse"] * 100.0
-        ax.barh(ypos, vals, xerr=[err_lo, err_hi], height=0.65,
-                color=[PALETTE[m] for m in order], edgecolor="#1E293B", linewidth=0.42, capsize=1.4)
-        ax.axvline(float(vals.iloc[0]), color="#64748B", linestyle="--", linewidth=0.75, alpha=0.75)
-        for yv, v, eh in zip(ypos, vals, err_hi):
-            ax.text(v + eh + 0.04, yv, f"{v:.2f}", va="center", ha="left", fontsize=5.9, color="#334155")
-        ax.set_yticks(ypos)
-        ax.set_yticklabels([LABELS[m] for m in order] if idx == 1 else [""] * len(order), fontsize=6.8)
-        ax.invert_yaxis()
-        ax.set_xlim(0.0, xmax)
-        ax.set_xticks([0.0, 0.5, 1.0, 1.5])
-        ax.set_xlabel(r"Target MSE ($\times 10^{-2}$)")
-        ax.set_title(ttl, pad=6)
-        ax.grid(True, axis="x")
-        add_panel_label(ax, let, x=-0.46 if idx == 1 else -0.16)
+    fig=plt.figure(figsize=(7.08,3.34))
+    grid=fig.add_gridspec(1,4,width_ratios=(1.2,.94,1.02,1.02),wspace=.13)
+    ax=fig.add_subplot(grid[0])
+    days=[f"{str(d)[4:6]}/{str(d)[6:8]}" for d in daily["date"]]
+    x=np.arange(len(days))
+    ax.axvspan(-.45,5.45,color="#0072B2",alpha=.09,lw=0)
+    ax.axvspan(10.55,13.45,color="#008466",alpha=.10,lw=0)
+    ax.plot(x,daily["personalized_share"],"o-",ms=3.4,lw=1.55,color="#B94C00",label="Personalized share")
+    ax.plot(x,daily["ctr"],"s--",ms=3.4,lw=1.45,color="#0072B2",label="Click rate")
+    ax.text(2.5,.51,"Source",ha="center",color="#006FA6",fontsize=8.3)
+    ax.text(12,.51,"Target",ha="center",color="#007665",fontsize=8.3)
+    ax.set_ylim(.08,.55)
+    ax.set_xlim(-.55,16.5)
+    ticks=[0,5,10,16]
+    ax.set_xticks(ticks,labels=[days[i] for i in ticks])
+    ax.set_ylabel("Fraction of impressions")
+    ax.set_xlabel("Date in 2022")
+    ax.set_title("Daily exposure and clicks",pad=7)
+    ax.legend(frameon=False,fontsize=8.3,loc="upper right",bbox_to_anchor=(1.04,.89),handlelength=1.3)
+    ax.grid(axis="y")
+    add_panel_label(ax,"a",x=-.25)
+    order=["Use-Mixed","Action-Augmented","Drop-Mixed","Drop+L","IW-Ridge","CORAL-Ridge",
+           "EnvNorm-Ridge","CORAL-All","IW-All","Source-PRISM","PRISM-linear","PRISM+L"]
+    for idx,(design,ttl,let) in enumerate([("temporal_shift","Temporal split","b"),
+                                          ("exposure_regime_split","Exposure split","c")]):
+        ax=fig.add_subplot(grid[2+idx])
+        tab=res20[res20["design"]==design].set_index("method")
+        ax.axvline(tab.loc["Use-Mixed","target_mse"]*100,ls="--",lw=1,color="#B94C00")
+        for y,m in enumerate(order):
+            row=tab.loc[m]
+            lo,val,hi=[row[c]*100 for c in ("ci_lo","target_mse","ci_hi")]
+            col=PALETTE[m] if m in ("Use-Mixed","PRISM-linear","PRISM+L","Source-PRISM") else "#4F6778"
+            mk={"PRISM-linear":"o","PRISM+L":"P","Source-PRISM":"^","Use-Mixed":"s"}.get(m,"D")
+            ax.errorbar(val,y,xerr=[[val-lo],[hi-val]],fmt=mk,ms=4.4,capsize=2.2,color=col,lw=1.2)
+        ax.set_yticks(range(len(order)),labels=[LABELS[m] for m in order] if idx==0 else [])
+        ax.tick_params(axis="y",length=0,pad=5)
+        ax.set_ylim(len(order)-.4,-.6)
+        ax.set_xlim(.63,1.78)
+        ax.set_xticks([.8,1.2,1.6])
+        ax.set_xlabel(r"MSE ($\times 10^{-2}$)")
+        ax.set_title(ttl,pad=7)
+        ax.grid(axis="both")
+        add_panel_label(ax,let,x=-.09,y=1.066)
 
     for d in out_dirs:
         d.mkdir(parents=True, exist_ok=True)

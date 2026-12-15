@@ -28,7 +28,7 @@ def draw(out_dirs: list[Path]) -> None:
     cf = pd.read_csv(in_dir / "proxy_quality_closed_form.csv").sort_values("sigma_l")
     cd = pd.read_csv(in_dir / "context_drift.csv")
 
-    fig, axes = plt.subplots(1, 2, figsize=(6.65, 2.75), gridspec_kw={"wspace": 0.34})
+    fig, axes = plt.subplots(1, 2, figsize=(6.5, 2.75), gridspec_kw={"wspace": 0.34})
 
     # Panel a: Proxy noise sweep sigma_L with closed-form overlay and crossover line
     ax = axes[0]
@@ -41,20 +41,14 @@ def draw(out_dirs: list[Path]) -> None:
         ax.errorbar(g["sigma_l"], g["target_mse_mean"], yerr=g["target_mse_std"], marker=mk, markersize=4.0,
                     linestyle=ls, linewidth=lw, capsize=1.8, color=PALETTE[m], label=LABELS[m])
     ax.axvline(0.20, color="#475569", linestyle="--", linewidth=0.95)
-    ax.text(
-        0.225, 0.73,
-        "PRISM vs. Drop+L\n$\\sigma_L^* = \\sigma_M/|\\beta| = 0.20$",
-        fontsize=6.9, color="#1E293B",
-        bbox=dict(boxstyle="round,pad=0.24", fc="white", ec="#CBD5E1", lw=0.6),
-    )
-    ax.text(0.052, 0.76, "$L$ cleaner\nthan $M^{\\mathrm{res}}$", fontsize=6.4, color="#475569")
+    ax.text(0.216, 0.76, "Equal population risk\n"+r"$\sigma_L=0.20$", fontsize=8.5, color="#334155")
     ax.set_xscale("log")
     ax.set_xlim(0.043, 2.35)
     ax.set_ylim(0.02, 0.90)
     ax.xaxis.set_minor_formatter(NullFormatter())
     ax.set_xlabel(r"Policy-context noise scale $\sigma_L$ (log scale)")
     ax.set_ylabel("Target MSE")
-    ax.set_title(r"Stationary context ($L = S + \epsilon_L$)", pad=6)
+    ax.set_title(r"Stable context ($L = S + \epsilon_L$)", pad=6)
     ax.grid(True)
     add_panel_label(ax, "a", x=-0.18)
 
@@ -72,12 +66,12 @@ def draw(out_dirs: list[Path]) -> None:
     ax.yaxis.set_minor_formatter(NullFormatter())
     ax.set_xlabel(r"Target context coupling $c_t$ ($L_t = c_t S + \epsilon_L$, $c_s = 1$)")
     ax.set_ylabel("Target MSE (log scale)")
-    ax.set_title("Shifting context-to-state coupling", pad=6)
+    ax.set_title("Changing context", pad=6)
     ax.grid(True)
     add_panel_label(ax, "b", x=-0.20)
 
     handles, labels = axes[1].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, -0.05), ncol=6, frameon=False, columnspacing=1.1)
+    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, -0.05), ncol=3, frameon=False, columnspacing=1.1)
 
     for d in out_dirs:
         d.mkdir(parents=True, exist_ok=True)

@@ -27,12 +27,14 @@ def draw(out_dirs: list[Path]) -> None:
     vmax = float(max(reg["gain_no_l"].max(), reg["gain_with_l"].max(), 0.05))
     im = None
     for ax, col_name, ttl, let in [
-        (axes[0], "gain_no_l", "Scope I: gain over min(Use, Drop)", "a"),
-        (axes[1], "gain_with_l", "Scope II: gain over min(Use+L, Drop+L)", "b"),
+        (axes[0], "gain_no_l", "Context for calibration", "a"),
+        (axes[1], "gain_with_l", "Context in the predictor", "b"),
     ]:
         heat = reg.pivot(index="kappa", columns="beta", values=col_name).sort_index(ascending=False)
         mat = heat.to_numpy(float)
-        im = ax.imshow(mat, aspect="auto", cmap=cmap, vmin=0.0, vmax=vmax)
+        im = ax.pcolormesh(np.arange(mat.shape[1]+1)-.5, np.arange(mat.shape[0]+1)-.5, mat,
+                          cmap=cmap, vmin=0, vmax=vmax, edgecolors="white", linewidth=.6)
+        ax.invert_yaxis()
         for s in ("top", "right"):
             ax.spines[s].set_visible(True)
             ax.spines[s].set_linewidth(0.6)
@@ -54,10 +56,11 @@ def draw(out_dirs: list[Path]) -> None:
                 val = 0.0 if abs(mat[r, c]) < 0.004 else mat[r, c]
                 rgba = cmap(np.clip(val / vmax, 0.0, 1.0))
                 tcol = "#111827" if _luminance(rgba) > 0.56 else "#FFFFFF"
-                ax.text(c, r, f"{val:.2f}", ha="center", va="center", color=tcol, fontsize=7.3, fontweight="bold")
+                ax.text(c, r, f"{val:.2f}", ha="center", va="center", color=tcol, fontsize=8.35, fontweight="bold")
         add_panel_label(ax, let, x=-0.18)
     cbar = fig.colorbar(im, ax=axes.ravel().tolist(), shrink=0.88, pad=0.03)
-    cbar.set_label("MSE reduction by PRISM")
+    cbar.solids.set_rasterized(False)
+    cbar.set_label("Reduction in target MSE")
     for d in out_dirs:
         d.mkdir(parents=True, exist_ok=True)
         for ext in ("pdf", "svg", "png"):
@@ -75,7 +78,7 @@ def draw(out_dirs: list[Path]) -> None:
     refs = [
         ("Synthetic (shift=3.0)", r"Synthetic ($\kappa_s = 1 \to \kappa_t = -2$)",
          (float(syn_k["Drop-Mixed"]), float(syn_k["Drop+L"]), float(syn_k["PRISM-linear"]))),
-        ("MovieLens", r"MovieLens semi-synthetic ($\kappa_s = 1 \to \kappa_t = -1$)",
+        ("MovieLens", r"MovieLens ($\kappa_s = 1 \to \kappa_t = -1$)",
          (float(ml_m["Drop-Mixed"]), float(ml_m["Drop+L"]), float(ml_m["PRISM-linear"]))),
     ]
     for ax, (dname, ttl, (r_drop, r_dropl, r_prism)), let in zip(axes, refs, ("a", "b")):
@@ -92,7 +95,7 @@ def draw(out_dirs: list[Path]) -> None:
         ax.grid(True)
         add_panel_label(ax, let, x=-0.18)
     h_a, l_a = axes[0].get_legend_handles_labels()
-    fig.legend(h_a, l_a, loc="upper center", bbox_to_anchor=(0.5, -0.05), ncol=4, frameon=False, fontsize=7.1, columnspacing=1.5)
+    fig.legend(h_a, l_a, loc="upper center", bbox_to_anchor=(0.5, -0.05), ncol=4, frameon=False, fontsize=8.35, columnspacing=1.5)
     for d in out_dirs:
         for ext in ("pdf", "svg", "png"):
             fig.savefig(d / f"anchor_rho_sensitivity.{ext}")

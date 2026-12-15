@@ -13,7 +13,7 @@ from prism.plotting import PALETTE, add_panel_label, configure_nature_style
 
 COMBOS = [
     ("Use-Mixed", "mlp", "Use-Mixed", "Use-Mixed (MLP)", "o", "-", 1.7, False),
-    ("PRISM", "ridge", "PRISM-linear", "PRISM (Linear Ridge)", "s", "-.", 1.75, False),
+    ("PRISM", "ridge", "PRISM-linear", "PRISM (ridge)", "s", "-.", 1.75, False),
     ("Drop-Mixed", "mlp", "Drop-Mixed", "Drop-Mixed (MLP)", "^", ":", 1.6, False),
     ("Drop+L", "mlp", "Drop+L", "Drop+L (MLP)", "D", "--", 1.65, False),
     ("Oracle-Residual", "mlp", "Oracle-Residual", "Oracle-Residual (MLP)", "o", "--", 1.9, True),
@@ -39,9 +39,9 @@ def draw(out_dirs: list[Path]) -> None:
             linestyle=ls, linewidth=lw, capsize=1.8, color=PALETTE[pkey], label=lbl,
             zorder=2 if hollow else 3,
         )
-    ax.set_xlabel(r"Outcome curvature $c$ ($Y = S + c(S^2 - 1) + \epsilon_Y$)")
+    ax.set_xlabel(r"Outcome curvature $c$")
     ax.set_ylabel("Target MSE")
-    ax.set_title("Linear vs. neural downstream predictors", pad=6)
+    ax.set_title("Linear and neural predictors", pad=6)
     ax.grid(True)
     add_panel_label(ax, "a", x=-0.18)
 
@@ -57,14 +57,14 @@ def draw(out_dirs: list[Path]) -> None:
             zorder=4 if hollow else 3,
         )
     ax.set_ylim(0.04, 0.86)
-    ax.set_xlabel(r"Outcome curvature $c$ ($Y = S + c(S^2 - 1) + \epsilon_Y$)")
+    ax.set_xlabel(r"Outcome curvature $c$")
     ax.set_ylabel("Target MSE (zoomed)")
-    ax.set_title("Neural PRISM tracks Oracle-Residual", pad=6)
+    ax.set_title("Neural predictors", pad=6)
     ax.grid(True)
     add_panel_label(ax, "b", x=-0.19)
 
     h, l = axes[0].get_legend_handles_labels()
-    fig.legend(h, l, loc="upper center", bbox_to_anchor=(0.5, -0.05), ncol=4, frameon=False, fontsize=6.9, columnspacing=1.1)
+    fig.legend(h, l, loc="upper center", bbox_to_anchor=(0.5, -0.05), ncol=4, frameon=False, fontsize=8.4, columnspacing=1.1)
 
     for d in out_dirs:
         d.mkdir(parents=True, exist_ok=True)

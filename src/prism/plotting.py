@@ -22,8 +22,8 @@ PALETTE = {
     "Naive-Residual": "#9E9E9E",     # Light slate
     "Causality-Aware-Source": "#AA4499",  # Violet
     "Source-PRISM": "#2B8CBE",       # Cerulean
-    "PRISM-linear": "#009E73",       # Bluish green (hero)
-    "PRISM+L": "#006D5B",            # Deep emerald
+    "PRISM-linear": "#008466",       # Bluish green (hero)
+    "PRISM+L": "#124F4D",            # Deep emerald
     "PRISM+A": "#117733",            # Forest green
     "PRISM-neural": "#882255",       # Wine
     "Oracle-Residual": "#0072B2",    # Royal blue
@@ -65,16 +65,23 @@ def configure_nature_style() -> None:
         "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
         "mathtext.fontset": "dejavusans",
         "font.size": 8.0,
-        "axes.titlesize": 8.4,
+        "axes.titlesize": 8.8,
         "axes.titleweight": "bold",
-        "axes.labelsize": 8.2,
-        "axes.labelpad": 3.5,
-        "axes.edgecolor": "#1E293B",
-        "xtick.labelsize": 7.4,
-        "ytick.labelsize": 7.4,
+        "axes.labelsize": 8.7,
+        "axes.labelpad": 3.0,
+        "axes.edgecolor": "#253340",
+        "axes.axisbelow": True,
+        "text.color": "#172936",
+        "axes.labelcolor": "#172936",
+        "legend.handlelength": 1.6,
+        "legend.handletextpad": 0.42,
+        "legend.borderaxespad": 0.35,
+        "lines.linewidth": 1.4,
+        "xtick.labelsize": 8.35,
+        "ytick.labelsize": 8.35,
         "xtick.direction": "out",
         "ytick.direction": "out",
-        "legend.fontsize": 7.2,
+        "legend.fontsize": 8.35,
         "axes.linewidth": 0.75,
         "axes.spines.top": False,
         "axes.spines.right": False,
@@ -95,4 +102,4 @@ def configure_nature_style() -> None:
 
 def add_panel_label(ax: plt.Axes, letter: str, *, x: float = -0.14, y: float = 1.07) -> None:
     """Add bold lowercase Nature-style panel label (a, b, c...)."""
-    ax.text(x, y, letter, transform=ax.transAxes, fontsize=10.0, fontweight="bold", va="top", ha="left")
+    ax.text(x, y, letter, transform=ax.transAxes, fontsize=10.7, fontweight="bold", va="top", ha="left")
